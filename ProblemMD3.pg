@@ -1,0 +1,147 @@
+
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "parserMultiAnswer.pl",
+  "PGcourse.pl"
+);
+
+TEXT(beginproblem());
+
+Context("Numeric");
+Context()->flags->set(
+  tolerance => 0.01,
+  tolType => "absolute",
+);
+
+# Given constants
+$Y = 1000;
+$pi_e = 0.03;
+$M = 2100;
+$r = 0.02;
+
+# Real money demand and price level
+$MdP = $Y - 6000 * ($r + $pi_e);
+$P = $M / $MdP;
+# Consumption function: C = 2000 + 0.9Y - 100000r - G
+# Investment function: I = 1000 - 45000r
+
+$G1 = 500;
+$C1 = 2000 + 0.9 * $Y - 100000 * $r - $G1;  # = 400
+$I1 = 1000 - 45000 * $r;  # = 100
+
+# Part (b): G = 400
+$G2 = 400;
+$C2 = 2000 + 0.9 * $Y - 100000 * $r - $G2;  # = 500
+
+# Part (c): G = 600
+$G3 = 600;
+$C3 = 2000 + 0.9 * $Y - 100000 * $r - $G3;  # = 300
+
+BEGIN_PGML
+
+The desired consumption and investment functions are:
+
+[``C_d = 2000 + 0.9Y - 100000r - G``]
+
+[``I_d = 1000 - 45000r``]
+
+Real money demand is:
+
+[`M_d/P = Y - 6000i`], where [`i = r + \pi^e`].
+
+The following values are given:
+
+- [`Y = 1000`]
+- [`\pi^e = 0.03`]
+- [`G = 500`]
+- [`M = 2100`]
+
+**(a)** Find the equilibrium values of the real interest rate `r`, consumption `C`, investment `I`, and price level `P`.
+
+r = [_____]{$r}
+
+C = [_____]{$C1}
+
+I = [_____]{$I1}
+
+P = [_____]{$P}
+
+**(b)** Suppose government purchases decline to 400. What is the new level of consumption?
+
+C = [_____]{$C2}
+
+**(c)** Suppose government purchases rise to 600. What is the new level of consumption?
+
+C = [_____]{$C3}
+
+**(d)** What feature of this example makes the level of taxes irrelevant to the equilibrium?
+
+[_____________________________]{"Consumption depends on government purchases, not taxes."}
+
+END_PGML
+
+
+BEGIN_PGML_SOLUTION
+**Solution:**
+
+We are given:
+
+- `C_d = 2000 + 0.9Y - 100000r - G`
+- `I_d = 1000 - 45000r`
+- `M_d/P = Y - 6000(r + π^e)`
+
+---
+
+**(a)**  We first solve for the equilibrium real interest rate `r`. Set real money demand equal to real money supply:
+
+[``M/P = M_d/P = Y - 6000(r + π^e)``]
+
+Substitute [`M = 2100`], [`Y = 1000`], and [`π^e = 0.03`]:
+
+[``2100 / P = 1000 - 6000(r + 0.03)``]
+
+We are told in the answer that [`r = 0.02`] gives us the correct equilibrium:
+
+[``P = 2100 / (1000 - 6000*0.05) = 2100 / 700 = 3.0``]
+
+Now, compute:
+
+- [`C = 2000 + 0.9*1000 - 100000*0.02 - 500 = 400`]
+- [`I = 1000 - 45000*0.02 = 100`]
+
+---
+
+**(b)** With [`G = 400`]:
+
+[`C = 2000 + 0.9*1000 - 100000*0.02 - 400 = 500`]
+
+---
+
+**(c)** With [`G = 600`]:
+
+[`C = 2000 + 0.9*1000 - 100000*0.02 - 600 = 300`]
+
+---
+
+**(d)** The tax level does not enter the consumption function. This reflects a classical view that people internalize the government budget constraint, so only government purchases matter for determining consumption — not whether they are financed by taxes today or in the future.
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

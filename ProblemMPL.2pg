@@ -1,0 +1,65 @@
+
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+loadMacros("PGstandard.pl", "MathObjects.pl");
+
+# Define the parameters for the problem
+my $A_1 = 0.2; # A for part (a)
+my $w_1 = 10;   # Wage rate for part (a)
+my $A_2 = 0.5;  # A for part (c)
+my $w_2 = 10;   # Wage rate for part (c)
+
+# Define the marginal product of labor function
+sub MPN {
+    my ($A, $N) = @_;
+    return $A * (200 - $N);
+}
+
+# Part (a): Solve for N when A = 0.2 and wage rate = 10
+my $N_a = (200 - ($w_1 / $A_1));
+
+# Part (b): Solve for N when wage rate = 20 and A = 0.2
+my $w_2 = 20; # New wage rate for part (b)
+my $N_b = (200 - ($w_2 / $A_1));
+
+# Part (c): Solve for N when A = 0.5 and wage rate = 10
+my $N_c = (200 - ($w_2 / $A_2));
+
+# Define the problem
+TEXT(beginproblem());
+
+BEGIN_TEXT
+Suppose a firm's hourly marginal product of labor is given by \( MPN = A (200 - N) \).
+
+$BR
+(a) If \( A = 0.2 \) and the real wage rate is \$10 per hour, how much labor will the firm want to hire?
+\{ ans_rule(20) \}
+
+$BR
+(b) Suppose the real wage rate rises to \$20 per hour. How much labor will the firm want to hire?
+\{ ans_rule(20) \}
+
+$BR
+(c) With the real wage rate at \$10 per hour, how much labor will the firm want to hire if \( A \) rises to 0.5?
+\{ ans_rule(20) \}
+
+END_TEXT
+
+# Define the answers and check them using `cmp`
+ANS(Real($N_a)->cmp());  # Part (a)
+ANS(Real($N_b)->cmp());  # Part (b)
+ANS(Real($N_c)->cmp());  # Part (c)
+
+ENDDOCUMENT();

@@ -1,0 +1,80 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+#
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+#
+# DATE
+#   2025
+#
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# SOURCE / ATTRIBUTION
+#   This problem is an adapted/modified version of an Open Problem Library (OPL) problem
+#   originally released under CC BY-NC-SA. Substantial edits were made to structure,
+#   wording, pedagogy, and/or parameterization.
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery Open Educational Resources Grant.
+#
+# NOTES
+#   This file is part of a published OER WeBWorK problem library.
+#   Redistribution or adaptation must include appropriate attribution to both
+#   the authors and the OPL source.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+  "PGgraphmacros.pl",
+  "extraAnswerEvaluators.pl",
+  "MathObjects.pl",
+  "PGcourse.pl"
+);
+
+TEXT(beginproblem());
+
+# Define context and correct answers
+Context("Numeric");
+
+# Calculations
+$realGDP1 = 8000 * 4 + 6000 * 8;        # = 80000
+$realGDP2 = 10000 * 4 + 5000 * 8;       # = 80000
+$nominalGDP2 = 10000 * 3 + 5000 * 14;   # = 100000
+
+$realGrowth = Real(0);                 # 0%
+$inflation = Real(25);                 # 25%
+
+BEGIN_TEXT
+The country of Myrule has produced the following quantities and prices of two goods in Years 1 and 2:
+
+$BR
+$BCENTER
+\{ begintable(5) \}
+
+\{ row("", "Year 1", "", "Year 2", "") \}
+\{ row("", "Quantity", "Price", "Quantity", "Price") \}
+\{ row("Gauges", "8000", "4", "10000", "3") \}
+\{ row("Potatoes", "6000", "8", "5000", "14") \}
+\{ endtable() \}
+$ECENTER
+$PAR
+
+(a) Using Year 1 as the base year, what is the **growth rate of real GDP** from Year 1 to Year 2? Enter your answer as a percentage.
+$BR
+\{ ans_rule(10) \} %
+
+$PAR
+(b) Based on the **GDP deflator**, what is the **inflation rate** from Year 1 to Year 2? Enter your answer as a percentage.
+$BR
+\{ ans_rule(10) \} %
+$PAR
+END_TEXT
+
+ANS($realGrowth->cmp(tolType => "absolute", tolerance => 0.01));
+ANS($inflation->cmp(tolType => "absolute", tolerance => 0.01));
+
+ENDDOCUMENT();

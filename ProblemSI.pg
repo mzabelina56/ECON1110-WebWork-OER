@@ -1,0 +1,161 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+loadMacros(
+"PGstandard.pl",
+"PGbasicmacros.pl",
+"parserPopUp.pl",
+"MathObjects.pl"
+);
+
+Context("Numeric");
+
+# Define a randomized equilibrium price
+$P_eq = Real(random(30,50,5));
+
+# Randomize constants for demand (Q = A - B*P) and supply (Q = C*P)
+# Note that equilibrium occurs where A = (B+C)*P
+$B = random(2,5,1);
+$C = random(3,6,1);
+$BplusC = $B + $C;
+$A = $BplusC * $P_eq;
+
+# Define equilibrium quantity according to demand equation Q = C*P
+$Q_eq = $C * $P_eq;
+
+# Note that the demand equation's root occurs at P = A/B = (1+C/B)*P_eq.
+$root = Compute(floor($A/$B));
+
+# Select random prices, one larger than equilibrium and one smaller.
+# P_high shouldn't exceed the root in order to keep the demand positive.
+$P_low = Real(random(10,$P_eq-5,5));
+$P_high = Real(random($P_eq+5,$root,5));
+
+# Randomize the order that the two prices are presented to each student
+if ( random(0,1,1) == 1 ) {
+  $P_1 = $P_low;
+  $P_2 = $P_high;
+} else {
+  $P_1 = $P_high;
+  $P_2 = $P_low;
+}
+
+# Part (b) - Solve for quantity demanded and supplied at first price
+$Q_d1 = $A - $B * $P_1; # Quantity demanded
+$Q_s1 = $C * $P_1;      # Quantity supplied
+
+# determine whether there is a surplus or shortage at this price
+if ( $Q_s1 > $Q_d1 ) {
+  $text1 = "surplus";
+  $diff1 = $Q_s1 - $Q_d1;
+} else {
+  $text1 = "shortage";
+  $diff1 = $Q_d1 - $Q_s1;
+}
+
+# create multiple choice pop-up object for part (b)
+$popup1 = PopUp(["?", "surplus", "shortage"], $text1);
+
+# Part (c) - Solve for quantity demanded and supplied at second price
+$Q_d2 = $A - $B * $P_2; # Quantity demanded
+$Q_s2 = $C * $P_2;      # Quantity supplied
+
+# determine whether there is a surplus or shortage at this price
+if ( $Q_s2 > $Q_d2 ) {
+  $text2 = "surplus";
+  $diff2 = $Q_s2 - $Q_d2;
+} else {
+  $text2 = "shortage";
+  $diff2 = $Q_d2 - $Q_s2;
+}
+
+# create multiple choice pop-up object for part (b)
+$popup2 = PopUp(["?", "surplus", "shortage"], $text2);
+
+
+# Display the problem text
+TEXT(beginproblem());
+Context()->texStrings;
+BEGIN_TEXT
+
+The demand curve for a good is given by:  
+\[ Q = $A - $B P, \]
+
+where \( Q \) is the quantity demanded and \( P \) is the price of the good in dollars. The supply curve is given by:
+\[ Q = $C P, \]
+
+where \( Q \) is the quantity supplied.
+
+$BR $HR
+(a) Find the equilibrium price and quantity in the market.
+
+$BR
+Equilibrium price = \$\{ ans_rule(20) \}
+
+$BR
+Equilibrium quantity = \{ ans_rule(20) \} units
+
+$BR $HR
+(b) If the price is set at \$\($P_1\), what will be the quantity demanded and supplied?
+
+$BR
+Quantity demanded = \{ ans_rule(20) \} units
+
+$BR
+Quantity supplied = \{ ans_rule(20) \} units
+
+$BR
+Will there be a surplus or a shortage in the market at this price? \{ $popup1->menu() \}
+
+$BR $HR
+(c) If the price is set at \$\($P_2\), what will be the quantity demanded and supplied?
+
+$BR
+Quantity demanded = \{ ans_rule(20) \} units
+
+$BR
+Quantity supplied = \{ ans_rule(20) \} units
+
+$BR
+Will there be a surplus or a shortage in the market at this price? \{ $popup2->menu() \}
+
+END_TEXT
+Context()->normalStrings;
+
+# Define the answers for checking
+ANS($P_eq->cmp()); # Part (a) - Equilibrium price
+ANS($Q_eq->cmp()); # Part (a) - Equilibrium quantity
+ANS($Q_d1->cmp()); # Part (b) - Quantity demanded
+ANS($Q_s1->cmp()); # Part (b) - Quantity supplied
+ANS($popup1->cmp()); # Part (b) - Surplus/shortage
+ANS($Q_d2->cmp()); # Part (c) - Quantity demanded
+ANS($Q_s2->cmp()); # Part (c) - Quantity supplied
+ANS($popup2->cmp()); # Part (c) - Surplus/shortage
+
+# Provide the solution block
+BEGIN_SOLUTION
+(a) The equilibrium price occurs where quantity demanded equals quantity supplied. Setting the demand equation equal to the supply equation, we get:
+\[ $A - $B P = $C P. \]
+
+Solving for \( P \), we find \( P = $A / $BplusC = $P_eq \), and then by substituting back into the supply equation, we find that the equilibrium quantity is \( Q = $C($P_eq) = $Q_eq \).
+
+$BR $BR
+(b) If the price is set at \($P_1\), the quantity demanded is \( Q_d = $A - $B($P_1) = $Q_d1 \) and the quantity supplied is \( Q_s = $C($P_1) = $Q_s1 \). There will be a $text1 of \($diff1\) units.
+
+$BR $BR
+(c) If the price is set at \($P_2\), the quantity demanded is \( Q_d = $A - $B($P_2) = $Q_d2 \) and the quantity supplied is \( Q_s = $C($P_2) = $Q_s2 \). There will be a $text2 of \($diff2\) units.
+
+END_SOLUTION
+
+ENDDOCUMENT();

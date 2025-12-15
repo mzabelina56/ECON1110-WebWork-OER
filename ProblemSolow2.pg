@@ -1,0 +1,104 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "parserFunction.pl"
+);
+
+TEXT(beginproblem());
+
+Context("Numeric");
+
+# Parameters
+$a = 10;
+$alpha = 0.3;
+$s = 0.05;
+$d = 0.1;
+
+# Part a
+$K0 = 1;
+$Y0 = $a * ($K0 ** $alpha);
+
+# Part b
+$K1 = (1 - $d) * $K0 + $s * $Y0;
+$Y1 = $a * ($K1 ** $alpha);
+
+# Part c (manual step-by-step simulation for 3 periods)
+$K2 = (1 - $d) * $K1 + $s * $Y1;
+$Y2 = $a * ($K2 ** $alpha);
+
+$K3 = (1 - $d) * $K2 + $s * $Y2;
+$Y3 = $a * ($K3 ** $alpha);
+
+# Part d
+Context("Numeric");
+$A = 1;
+$alpha_d = 0.5;
+$s_d = 0.2;
+$d_d = 0.05;
+
+$k_star = ($s_d * $A / $d_d) ** (1 / (1 - $alpha_d));
+$y_star = $A * $k_star ** $alpha_d;
+
+BEGIN_PGML
+Consider the Solow growth model given by:
+
+(1) Accumulation of Capital per Worker:
+[`` K_{t+1}/L_{t+1} = (1 - \delta) K_t/L_t + s Y_t/L_t ``]
+
+(2) Output per Worker:
+[`` Y_t/L_t = A (K_t/L_t)^\alpha ``]
+
+Assume the following parameters:
+
+- Technology: [` A = 10 `]
+- No population growth: [` L_{t+1} = L_t `]
+- Capital share: [` \alpha = 0.3 `]
+- Savings rate: [` s = 0.05 `]
+- Depreciation rate: [` \delta = 0.10 `]
+
+Suppose the initial capital-labor ratio is:
+[`` K_0/L_0 = 1 ``]
+
+**(a)** Compute the values of output and capital-labor ratio in period 0.
+
+[`` K_0/L = ``] [__________]{$K0}
+
+[`` Y_0/L = ``] [__________]{$Y0}
+
+**(b)** Compute the values for period 1.
+
+[`` K_1/L = ``] [__________]{$K1}
+
+[`` Y_1/L = ``] [__________]{$Y1}
+
+**(c)** Compute the values for period 3.
+
+[`` K_3/L = ``] [__________]{$K3}
+
+[`` Y_3/L = ``] [__________]{$Y3}
+
+**(d)** Let [` A = 1 `], [` \alpha = 1/2 `], [` s = 0.2 `], and [` \delta = 0.05 `]. Compute the steady-state values of output and capital per worker:
+
+[`` K^*/L = ``] [__________]{$k_star}
+
+[`` Y^*/L = ``] [__________]{$y_star}
+
+END_PGML
+
+ENDDOCUMENT();

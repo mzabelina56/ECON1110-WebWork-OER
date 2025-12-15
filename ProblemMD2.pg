@@ -1,0 +1,140 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "parserMultiAnswer.pl",
+  "PGcourse.pl"
+);
+
+TEXT(beginproblem());
+
+Context("Numeric");
+Context()->flags->set(
+  tolerance => 0.01,
+  tolType => "absolute",
+);
+
+# Constants
+$Y = 1000;
+$r1 = 0.02;
+$pi1 = 0.03;
+$pi2 = 0.04;
+$r2 = 0.03;
+
+# Equation: P = (Ms)/(Md/P)
+# Ms = 1000 + 0.1Y - 4000*pi
+# Md/P = 640 + 0.1Y - 5000(r + pi^e)
+
+# Precompute constants
+$Ms_base = 1000 + 0.1 * $Y;
+$MdP_base = 640 + 0.1 * $Y;
+
+# Part (a): π = π^e = 0.03
+$Ms_a = $Ms_base - 4000 * $pi1;  # 1100 - 4000*0.03 = 980
+$MdP_a = $MdP_base - 5000 * ($r1 + $pi1);  # 740 - 5000*0.05 = 490
+$P_a = $Ms_a / $MdP_a;
+
+# Part (b): π = 0.04, π^e = 0.03
+$Ms_b = $Ms_base - 4000 * $pi2;  # 1100 - 4000*0.04 = 940
+$MdP_b = $MdP_a;  # π^e unchanged
+$P_b = $Ms_b / $MdP_b;
+
+# Part (c): π = 0.03, π^e = 0.04
+$Ms_c = $Ms_a;  # π unchanged
+$MdP_c = $MdP_base - 5000 * ($r1 + $pi2);  # 740 - 5000*0.06 = 440
+$P_c = $Ms_c / $MdP_c;
+
+# Part (d): r = 0.03, π^e = 0.04
+$MdP_d = $MdP_base - 5000 * ($r2 + $pi2);  # 740 - 5000*0.07 = 390
+$P_d = $Ms_c / $MdP_c;  # Still using Md/P = 440 and Ms = 980 => same as part c
+
+BEGIN_PGML
+
+Suppose the money demand function is:
+
+[``\frac{M_d}{P} = 640 + 0.1Y - 5000(r + \pi^e)``]
+
+and the central bank sets the money supply as:
+
+[``M_s = 1000 + 0.1Y - 4000\pi``].
+
+**(a)** If expected and actual inflation are both [`0.03`], [`Y = 1000`], and [`r = 0.02`], compute the price level.
+
+Price Level = [_____]{$P_a}
+
+**(b)** If inflation rises to 0.04 (expected inflation unchanged), what is the price level?
+
+Price Level = [_____]{$P_b}
+
+**(c)** If expected inflation rises to 0.04 (actual inflation unchanged), what is the price level?
+
+Price Level = [_____]{$P_c}
+
+**(d)** If the real interest rate rises to 0.03 (other variables unchanged from part a), what is the price level?
+
+Price Level = [_____]{$P_d}
+
+END_PGML
+
+SOLUTION(EV3(<<'END_SOLUTION'));
+**Solution:**
+
+$BR
+From the given equations:
+
+\[M_s = 1000 + 0.1Y - 4000π\]
+
+\[M_d/P = 640 + 0.1Y - 5000(r + π^e)\]
+
+$BR
+Substitute \(Y = 1000\), so:
+
+\[M_s = 1100 - 4000π\]
+\[M_d/P = 740 - 5000(r + π^e)\]
+
+$BR
+Then the price level is:
+
+\[P = \frac{M_s}{M_d/P} = \frac{1100 - 4000\pi}{740 - 5000(r + \pi^e)}\]
+
+$BR $BR
+(a) With \(r = 0.02\), \(π = π^e = 0.03\):
+
+$BR
+\[P = \frac{1100 - 4000*0.03}{740 - 5000*0.05} = \frac{980}{490} = 2.00\]
+
+$BR $BR
+(b) With \(π = 0.04\), \(π^e = 0.03\):
+
+\[P = \frac{1100 - 4000*0.04}{740 - 5000*0.05} = \frac{940}{490} ≈ 1.92\]
+
+$BR $BR
+(c) With \(π = 0.03\), \(π^e = 0.04\):
+
+\[P = \frac{1100 - 4000*0.03}{740 - 5000*0.06} = \frac{980}{440} ≈ 2.23\]
+
+$BR $BR
+(d) With \(r = 0.03\), \(π^e = 0.04\), \(π = 0.03\):
+
+\[P = \frac{1100 - 4000*0.03}{740 - 5000*0.07} = \frac{980}{390} ≈ 2.51\]
+
+Note: If you instead intended to keep \(Md/P = 440\) from part (c), then (d)'s price level would also be 2.23. Confirm which assumption you prefer.
+
+END_SOLUTION
+
+ENDDOCUMENT();

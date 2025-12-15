@@ -1,0 +1,107 @@
+
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "parserMultiAnswer.pl",
+  "PGcourse.pl"
+);
+
+TEXT(beginproblem());
+
+Context("Numeric");
+Context()->flags->set(
+  tolerance => 0.01,
+  tolType => "absolute",
+);
+
+# Given constants
+$s = 0.1;      # Saving rate
+$n = 0.1;      # Population growth rate
+$d = 0.1;      # Depreciation rate
+
+$a = 6;        # Production coefficient in y = 6k^(2/3)
+
+# From sf(k) = (n + d)k => 0.1 * 6k^{2/3} = 0.2k
+# => k^{1/3} = 3 => k = 27
+
+$k = 27;
+$y = $a * ($k**(2/3));    # y = 6 * 27^{2/3} = 54
+$c = (1 - $s) * $y;       # c = 0.9 * 54 = 48.6
+
+BEGIN_PGML
+
+A country has the following per-worker production function:
+
+[``y_t = 6k_t^{2/3}``]
+
+and a savings function:
+
+[``S_t = 0.1Y_t``]
+
+where [`k_t`] is the capital–labor ratio, [`y_t`] is output per worker, and [`Y_t`] is total output. The depreciation rate is [`0.1`], and the population growth rate is also [`0.1`].
+
+**(a)** What is the *steady-state capital–labor ratio*?
+
+[_____]{$k}
+
+**(b)** What is the *steady-state output per worker*?
+
+[_____]{$y}
+
+**(c)** What is the *steady-state consumption per worker*?
+
+[_____]{$c}
+
+END_PGML
+
+BEGIN_PGML_SOLUTION
+**Solution:**
+
+We are given:
+
+- Production function: [`y = 6k^{2/3}`]
+- Saving rate: [`s = 0.1`]
+- Depreciation: [`d = 0.1`]
+- Population growth: [`n = 0.1`]
+
+The steady-state occurs when:
+
+[``s \cdot f(k) = (n + d) \cdot k``]
+
+Substitute [`f(k) = 6k^{2/3}`]:
+
+[``0.1 \cdot 6k^{2/3} = 0.2k``]
+[``0.6k^{2/3} = 0.2k``]
+
+Divide both sides by [`k^{2/3}`]:
+
+[``0.6 = 0.2k^{1/3}``]
+[``k^{1/3} = 3``]
+
+So:
+
+**(a)** [`k = 3^3 = 27`]
+
+**(b)** [`y = 6 \cdot 27^{2/3} = 6 \cdot 9 = 54`]
+
+**(c)** [`c = (1 - s)y = 0.9 \cdot 54 = 48.6`]
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

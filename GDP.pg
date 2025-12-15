@@ -1,0 +1,60 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+#
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+#
+# DATE
+#   2025
+#
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# SOURCE / ATTRIBUTION
+#   This problem is an adapted/modified version of an Open Problem Library (OPL) problem
+#   originally released under CC BY-NC-SA. Substantial edits were made to structure,
+#   wording, pedagogy, and/or parameterization.
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery Open Educational Resources Grant.
+#
+# NOTES
+#   This file is part of a published OER WeBWorK problem library.
+#   Redistribution or adaptation must include appropriate attribution to both
+#   the authors and the OPL source.
+
+DOCUMENT();
+loadMacros("PGstandard.pl", "MathObjects.pl");
+
+# Define the costs and contributions
+my $sales_representatives = 3.5; # million dollars
+my $rent = 0.5;                  # million dollars
+my $taxes = 0.5;                 # million dollars
+my $profit = 0.5;                # million dollars
+my $wholesale_computers = 10;    # million dollars (not counted in GDP)
+
+# Calculate the total contribution to GDP (Value added)
+my $contribution_to_GDP = Real($sales_representatives + $rent + $taxes + $profit);
+
+# Define the problem
+TEXT(beginproblem());
+
+BEGIN_TEXT
+Carl's Computer Center sells computers to business firms. Businesses then use the computers to produce other goods and services. Over the past year, sales representatives were paid \$3.5 million, \$0.5 million went for rent on the building, \$0.5 million went for taxes, \$0.5 million was profit for Carl, and \$10 million was paid for computers at the wholesale level. What was the firm's total contribution to GDP?
+
+\{ ans_rule(20) \}
+
+END_TEXT
+
+# Define the correct answer using Real and comparison
+ANS($contribution_to_GDP->cmp());
+
+# Show the solution after the student submits their answer
+BEGIN_SOLUTION
+Note that the \$10 million paid for computers is not part of value added. This is because it represents an intermediate good, which is excluded to avoid double-counting in GDP calculations. The fact that the firm produces an intermediate good does not mean that it does not contribute to GDP. The firm’s contribution is calculated by adding the salaries of employees, rent, taxes, and profit, all of which are part of the value added in the production process.
+
+The total contribution to GDP is \$5 million.
+END_SOLUTION
+
+ENDDOCUMENT();

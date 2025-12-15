@@ -1,0 +1,68 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGinfo.pl"
+);
+
+TEXT(beginproblem());
+
+Context("Numeric");
+
+# Constants
+$a = 1;  # Assume A = 1 for simplicity
+
+# Correct answers for MPL and MPK
+$correctMPL = "0.7 * $a * K^0.3 * L^(-0.3)";
+$correctMPK = "0.3 * $a * K^(-0.7) * L^0.7";
+
+# Compute numerical values with given K=100, L=25
+$Kval = 100;
+$Lval = 25;
+
+$mpl_val = 0.7 * $a * $Kval**0.3 * $Lval**(-0.3);
+$mpk_val = 0.3 * $a * $Kval**(-0.7) * $Lval**0.7;
+
+BEGIN_TEXT
+Consider the Cobb-Douglas production function: 
+$BR
+\[ Y = A K^{0.3} L^{0.7} \quad \text{with } A = 1. \]
+
+(a) Write a formula for the marginal product of labor (MPL), defined as \( \frac{\partial Y}{\partial L} \), in terms of \(K\) and \(L\):
+$BR
+MPL(K,L) = \{ ans_rule(40) \}
+
+$BR$BR
+(b) Write a formula for the marginal product of capital (MPK), defined as \( \frac{\partial Y}{\partial K} \), in terms of \(K\) and \(L\):
+$BR
+MPK(K,L) = \{ ans_rule(40) \}
+
+$BR$BR
+(c) Given \( K = 100 \) and \( L = 25 \), compute the numerical values:
+$BR
+MPL = \{ ans_rule(10) \} 
+$BR
+MPK = \{ ans_rule(10) \}
+END_TEXT
+
+# Answer evaluators
+ANS(fun_cmp($correctMPL, vars => ['K','L'], mode => 'std', relTol => 1e-4));
+ANS(fun_cmp($correctMPK, vars => ['K','L'], mode => 'std', relTol => 1e-4));
+ANS(num_cmp($mpl_val, tol => 0.01));
+ANS(num_cmp($mpk_val, tol => 0.01));
+
+ENDDOCUMENT();

@@ -1,0 +1,113 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+# AUTHOR
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh# DATE
+# DATE
+#   2025
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery OER Grant.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "parserMultiAnswer.pl",
+  "PGcourse.pl"
+);
+
+TEXT(beginproblem());
+
+Context("Numeric");
+Context()->flags->set(
+  tolerance => 0.01,
+  tolType => "absolute",
+);
+
+# Given values
+$Y = 2000;
+$r1 = 0.06;
+$pi_e = 0.04;
+$Ms = 2600;
+
+$i1 = $r1 + $pi_e;
+$MdP1 = 1000 + 0.2*$Y - 1000*$i1;
+$V1 = $Y / $MdP1;
+$P1 = $Ms / $MdP1;
+
+# New interest rate
+$r2 = 0.11;
+$i2 = $r2 + $pi_e;
+
+$MdP2 = 1000 + 0.2*$Y - 1000*$i2;
+$V2 = $Y / $MdP2;
+$P2 = $Ms / $MdP2;
+
+$inflation = $i2 - $r2;
+
+BEGIN_PGML
+
+Suppose the money demand equation is:
+
+[``\frac{M_d}{P} = 1000 + 0.2Y - 1000(r + \pi^e)``].
+
+**(a)** Calculate the velocity of money if [`Y = 2000`], [`r = 0.06`], and [`\pi^e = 0.04`].
+
+Velocity = [_____]{$V1}
+
+**(b)** If the money supply is [`M_s = 2600`], what is the price level?
+
+Price Level = [_____]{$P1}
+
+**(c)** Now suppose the real interest rate rises to [`r = 0.11`], while [`Y`] and [`M_s`] remain unchanged. 
+
+1. What is the new velocity?  [_____]{$V2}
+
+2. What is the new price level?  [_____]{$P2}
+
+3. If the nominal interest rate rises from [`0.10`] to [`0.15`] over the year, what would the inflation rate be?  [_____]{(100 * $inflation)}%
+
+END_PGML
+
+SOLUTION(EV3(<<'END_SOLUTION'));
+**Solution:**
+
+$BR
+(a) The money demand equation is:
+
+\[\frac{M_d}{P} = 1000 + 0.2Y - 1000(r + \pi^e).\]
+
+With \(Y = 2000\), \(r = 0.06\), and \(π^e = 0.04\), we obtain:
+
+\[\frac{M_d}{P} = 1000 + 0.2*2000 - 1000*(0.06 + 0.04) = 1000 + 400 - 1000*0.10 = 1300.\]
+
+Velocity is therefore:
+
+\[V = \frac{Y}{M_d/P} = 2000 / 1300 ≈ 1.54.\]
+
+$BR
+(b) The price level is:
+
+\[P = \frac{M_s}{M_d/P} = 2600 / 1300 = 2.00.\]
+
+$BR
+(c) If r increases to 0.11, then:
+
+\[\frac{M_d}{P} = 1000 + 0.2*2000 - 1000*(0.11 + 0.04) = 1000 + 400 - 150 = 1250.\]
+
+Velocity becomes: \(V = 2000 / 1250 = 1.60\), and the price level is therefore: \(P = 2600 / 1250 = 2.08\).
+
+$BR $BR
+If nominal interest rate rises from 0.10 to 0.15, and real rate is 0.11, then:
+
+\[π = i - r = 0.15 - 0.11 = 0.04 \text{ or } 4%\]
+
+END_SOLUTION
+
+ENDDOCUMENT();

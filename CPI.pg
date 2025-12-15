@@ -1,0 +1,71 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+#
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+#
+# DATE
+#   2025
+#
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# SOURCE / ATTRIBUTION
+#   This problem is an adapted/modified version of an Open Problem Library (OPL) problem
+#   originally released under CC BY-NC-SA. Substantial edits were made to structure,
+#   wording, pedagogy, and/or parameterization.
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery Open Educational Resources Grant.
+#
+# NOTES
+#   This file is part of a published OER WeBWorK problem library.
+#   Redistribution or adaptation must include appropriate attribution to both
+#   the authors and the OPL source.
+
+DOCUMENT();
+loadMacros("PGstandard.pl", "MathObjects.pl");
+
+# Define the base CPI value
+my $base_cpi = 100;
+
+# Define the CPIs for 2013, 2014, and 2015
+my $cpi_2013 = 103.7;
+my $cpi_2014 = 105.5;
+my $cpi_2015 = 107.7;
+
+# Define a function to calculate inflation
+sub inflation {
+    my ($current_cpi) = @_;
+    return ($current_cpi - $base_cpi) / $base_cpi * 100;
+}
+
+# Calculate the inflation rates for each year
+my $inflation_2013 = Real(inflation($cpi_2013));
+my $inflation_2014 = Real(inflation($cpi_2014));
+my $inflation_2015 = Real(inflation($cpi_2015));
+
+# Define the problem
+TEXT(beginproblem());
+
+BEGIN_TEXT
+Using the CPI measure of the price level, which is 100 in the base year of 2007, calculate the annual inflation rates for the following years:
+
+$BR
+(a) 2013, when the index is 103.7. \{ ans_rule(20) \}
+
+$BR
+(b) 2014, when the index is 105.5. \{ ans_rule(20) \}
+
+$BR
+(c) 2015, when the index is 107.7. \{ ans_rule(20) \}
+
+END_TEXT
+
+# Define the answers using the inflation function results
+ANS($inflation_2013->cmp());
+ANS($inflation_2014->cmp());
+ANS($inflation_2015->cmp());
+
+ENDDOCUMENT();

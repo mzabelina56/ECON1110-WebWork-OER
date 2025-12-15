@@ -1,0 +1,135 @@
+# DESCRIPTION
+#   Interactive macroeconomics problem for ECON 1110 (Intermediate Macroeconomics)
+#
+# AUTHORS
+#   Margarita Zabelina and Jeremiah Morgan, University of Pittsburgh
+#
+# DATE
+#   2025
+#
+# LICENSE
+#   This problem is released under the Creative Commons
+#   Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+#
+# SOURCE / ATTRIBUTION
+#   This problem is an adapted/modified version of an Open Problem Library (OPL) problem
+#   originally released under CC BY-NC-SA. Substantial edits were made to structure,
+#   wording, pedagogy, and/or parameterization.
+#
+# ACKNOWLEDGMENT
+#   Developed with support from the 2025 Nancy Tannery Open Educational Resources Grant.
+#
+# NOTES
+#   This file is part of a published OER WeBWorK problem library.
+#   Redistribution or adaptation must include appropriate attribution to both
+#   the authors and the OPL source.
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "PGgraphmacros.pl",
+  "PGchoicemacros.pl",
+  "PGML.pl",
+);
+
+TEXT(beginproblem());
+
+# Create a graph with labeled axes
+$graph = init_graph(-1, -1, 11, 11, axes => [0, 0]);
+
+# Add a positively sloped labor supply curve (not 45-degree)
+add_functions($graph, "0.5*x + 1 for x in [0,10] using color:blue and weight:2");
+
+# Clear any previous labels
+$graph->lb('reset');
+
+# Axis labels with larger font size
+$graph->lb(new Label(5, -0.7, "L", 'black', 'right', 'bottom', 14));
+$graph->lb(new Label(-0.7, 5, "w", 'black', 'left', 'top', 14));
+
+# Display graph
+BEGIN_TEXT
+Here is a graph showing a positively sloped labor supply curve:
+
+$BR
+\{ image(insertGraph($graph), width => 300, height => 300) \}
+$PAR
+In each of the following scenarios, state what happens to the labor supply curve:
+
+$PAR
+END_TEXT
+
+# MULTIPLE CHOICE: Each item has a prompt, correct answer, and 3 distractors
+
+# (a)
+$mc_a = new_multiple_choice();
+$mc_a->qa("a) The stock market rises sharply:", "Labor supply shifts left");
+$mc_a->extra("Labor supply shifts right", "No shift", "Ambiguous");
+
+BEGIN_TEXT
+\{$mc_a->print_q()\}
+\{$mc_a->print_a()\}
+$PAR
+END_TEXT
+ANS(radio_cmp($mc_a->correct_ans));
+BEGIN_SOLUTION
+Higher wealth shifts the labor supply curve left.
+END_SOLUTION
+# (b)
+$mc_b = new_multiple_choice();
+$mc_b->qa("b) Fewer teenagers work while in school than before:", "Labor supply shifts left");
+$mc_b->extra("Labor supply shifts right", "No shift", "Ambiguous");
+
+BEGIN_TEXT
+\{$mc_b->print_q()\}
+\{$mc_b->print_a()\}
+$PAR
+END_TEXT
+ANS(radio_cmp($mc_b->correct_ans));
+BEGIN_SOLUTION
+Lower participation rate shifts the labor supply curve left
+END_SOLUTION
+# (c)
+$mc_c = new_multiple_choice();
+$mc_c->qa("c) A large fraction of the population flees the country due to a bird flu epidemic:", "Labor supply shifts left");
+$mc_c->extra("Labor supply shifts right", "No shift", "Ambiguous");
+
+BEGIN_TEXT
+\{$mc_c->print_q()\}
+\{$mc_c->print_a()\}
+$PAR
+END_TEXT
+ANS(radio_cmp($mc_c->correct_ans));
+BEGIN_SOLUTION
+Smaller working-age population shifts the labor supply curve left.
+END_SOLUTION
+# (d)
+$mc_d = new_multiple_choice();
+$mc_d->qa("d) The expected future wage declines and the stock market crashes:", "Labor supply shifts right");
+$mc_d->extra("Labor supply shifts left", "No shift", "Ambiguous");
+
+BEGIN_TEXT
+\{$mc_d->print_q()\}
+\{$mc_d->print_a()\}
+$PAR
+END_TEXT
+ANS(radio_cmp($mc_d->correct_ans));
+BEGIN_SOLUTION
+The lower future wage shifts the labor supply curve to the right and the stock market crash reduces wealth, also causing the labor supply curve to shift to the right.
+END_SOLUTION
+# (e)
+$mc_e = new_multiple_choice();
+$mc_e->qa("e) The current real wage rate rises:", "No shift");
+$mc_e->extra("Labor supply shifts left", "Labor supply shifts right", "Ambiguous");
+
+BEGIN_TEXT
+\{$mc_e->print_q()\}
+\{$mc_e->print_a()\}
+$PAR
+END_TEXT
+ANS(radio_cmp($mc_e->correct_ans));
+BEGIN_SOLUTION
+No effect; just a movement along the curve.
+END_SOLUTION
+ENDDOCUMENT();
